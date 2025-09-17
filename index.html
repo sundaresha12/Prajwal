@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Energy Optimizer - Smart Energy Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-leaf"></i> AI Energy Optimizer</h1>
+                <p>Smart energy management without IoT devices</p>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="login">
+                <i class="fas fa-user"></i> Login
+            </button>
+            <button class="nav-tab" data-tab="home">
+                <i class="fas fa-house"></i> Home
+            </button>
+            <button class="nav-tab" data-tab="dashboard">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </button>
+            <button class="nav-tab" data-tab="input">
+                <i class="fas fa-edit"></i> Input Data
+            </button>
+            <button class="nav-tab" data-tab="recommendations">
+                <i class="fas fa-lightbulb"></i> Recommendations
+            </button>
+        </nav>
+
+        <!-- Login Tab -->
+        <div id="login" class="tab-content active">
+            <div class="card" style="max-width: 420px; margin: 0 auto;">
+                <h3><i class="fas fa-mobile"></i> Sign in with Phone</h3>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="phoneNumber">Phone Number</label>
+                        <input type="tel" id="phoneNumber" placeholder="e.g., +15551234567" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="otpCode">OTP Code</label>
+                        <input type="text" id="otpCode" placeholder="Enter code" disabled>
+                    </div>
+                    <div class="form-row">
+                        <button type="button" id="sendOtpBtn" class="btn btn-secondary"><i class="fas fa-paper-plane"></i> Send OTP</button>
+                        <button type="button" id="verifyOtpBtn" class="btn btn-primary" disabled><i class="fas fa-check"></i> Verify</button>
+                    </div>
+                </form>
+                <div id="loginStatus" style="margin-top: 8px;"></div>
+            </div>
+        </div>
+
+        <!-- Home Tab -->
+        <div id="home" class="tab-content">
+            <div class="dashboard-grid">
+                <div class="card" style="grid-column: 1 / -1;">
+                    <h2><i class="fas fa-leaf"></i> Welcome to AI Energy Optimizer</h2>
+                    <p>Reduce electricity costs and your carbon footprint using data-driven insights. Get started by entering your home and appliance details.</p>
+                    <div class="tips-list">
+                        <p><i class="fas fa-bolt"></i> Run heavy appliances during off-peak hours.</p>
+                        <p><i class="fas fa-sun"></i> Leverage natural light to reduce lighting usage.</p>
+                        <p><i class="fas fa-clock"></i> Schedule dishwasher and laundry after 9 PM.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="goToInput()">
+                        <i class="fas fa-edit"></i> Enter Your Data
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div class="dashboard-grid">
+                <!-- Energy Usage Overview -->
+                <div class="card">
+                    <h3><i class="fas fa-bolt"></i> Current Energy Usage</h3>
+                    <div class="metric">
+                        <span class="value" id="currentUsage">0</span>
+                        <span class="unit">kWh</span>
+                    </div>
+                    <div class="trend positive">
+                        <i class="fas fa-arrow-down"></i>
+                        <span>12% lower than last month</span>
+                    </div>
+                </div>
+
+                <!-- Cost Savings -->
+                <div class="card">
+                    <h3><i class="fas fa-dollar-sign"></i> Monthly Savings</h3>
+                    <div class="metric">
+                        <span class="value" id="monthlySavings">$0</span>
+                        <span class="unit">USD</span>
+                    </div>
+                    <div class="trend positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>15% cost reduction</span>
+                    </div>
+                </div>
+
+                <!-- Carbon Footprint -->
+                <div class="card">
+                    <h3><i class="fas fa-leaf"></i> Carbon Footprint</h3>
+                    <div class="metric">
+                        <span class="value" id="carbonFootprint">0</span>
+                        <span class="unit">kg CO₂/mo</span>
+                    </div>
+                </div>
+                </div>
+
+                <!-- Monthly Information -->
+                <div class="card" style="grid-column: 1 / -1;">
+                    <h3><i class="fas fa-receipt"></i> Monthly Information</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span>Monthly Bill</span>
+                            <strong id="monthlyBillDisplay">—</strong>
+                        </div>
+                        <div class="info-item">
+                            <span>Total kWh Used</span>
+                            <strong id="kwhUsedDisplay">—</strong>
+                        </div>
+                        <div class="info-item">
+                            <span>Peak Rate</span>
+                            <strong id="peakRateDisplay">—</strong>
+                        </div>
+                        <div class="info-item">
+                            <span>Off-Peak Rate</span>
+                            <strong id="offPeakRateDisplay">—</strong>
+                        </div>
+                        <div class="info-item">
+                            <span>Bill Limit</span>
+                            <strong id="billLimitDisplay">—</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Peak Hours Alert -->
+                <div class="card alert">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Peak Hours Alert</h3>
+                    <p>Peak hours: 4 PM - 8 PM</p>
+                    <p>Current rate: <span id="currentRate">$0.25/kWh</span></p>
+                    <button class="btn btn-primary" onclick="showRecommendations()">
+                        Get Recommendations
+                    </button>
+                </div>
+
+                <!-- Alerts Panel -->
+                <div class="card" style="grid-column: 1 / -1;">
+                    <h3><i class="fas fa-bell"></i> Alerts</h3>
+                    <div id="alertsList"></div>
+                </div>
+
+                <!-- Weather & Location Overview -->
+                <div class="card" style="grid-column: 1 / -1;">
+                    <h3><i class="fas fa-cloud-sun"></i> Weather & Location</h3>
+                    <div class="info-grid">
+                        <div class="info-item"><span>ZIP Code</span><strong id="zipCodeDisplay">—</strong></div>
+                        <div class="info-item"><span>Home Size</span><strong id="homeSizeDisplay">—</strong></div>
+                        <div class="info-item"><span>Heating</span><strong id="heatingDisplay">—</strong></div>
+                        <div class="info-item"><span>Cooling</span><strong id="coolingDisplay">—</strong></div>
+                        <div class="info-item"><span>Temperature</span><strong id="temperatureDisplay">—</strong></div>
+                        <div class="info-item"><span>Humidity</span><strong id="humidityDisplay">—</strong></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Usage Chart -->
+            <div class="card chart-card">
+                <h3><i class="fas fa-chart-area"></i> Energy Usage Trends</h3>
+                <div class="chart-controls">
+                    <button class="btn btn-secondary chart-toggle" data-granularity="hourly">Hourly</button>
+                    <button class="btn btn-secondary chart-toggle" data-granularity="daily">Daily</button>
+                    <button class="btn btn-secondary chart-toggle" data-granularity="weekly">Weekly</button>
+                </div>
+                <canvas id="usageChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Input Data Tab -->
+        <div id="input" class="tab-content">
+            <div class="input-sections">
+                <!-- Appliance Data -->
+                <div class="card">
+                    <h3><i class="fas fa-home"></i> Appliance Information</h3>
+                    <form id="applianceForm">
+                        <div class="form-group">
+                            <label for="applianceName">Appliance Name</label>
+                            <input type="text" id="applianceName" placeholder="e.g., Washing Machine" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="powerRating">Power Rating (Watts)</label>
+                                <input type="number" id="powerRating" placeholder="1500" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="usageHours">Daily Usage (Hours)</label>
+                                <input type="number" id="usageHours" step="0.5" placeholder="2" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="preferredTime">Preferred Usage Time</label>
+                            <select id="preferredTime">
+                                <option value="morning">Morning (6 AM - 12 PM)</option>
+                                <option value="afternoon">Afternoon (12 PM - 6 PM)</option>
+                                <option value="evening">Evening (6 PM - 12 AM)</option>
+                                <option value="night">Night (12 AM - 6 AM)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Appliance
+                        </button>
+                    </form>
+                    <div class="divider"></div>
+                    <div>
+                        <h4><i class="fas fa-list"></i> Saved Appliances</h4>
+                        <div id="applianceList" class="appliance-list"></div>
+                    </div>
+                </div>
+
+                <!-- Bill Information -->
+                <div class="card">
+                    <h3><i class="fas fa-receipt"></i> Monthly Bill Information</h3>
+                    <form id="billForm">
+                        <div class="form-group">
+                            <label for="monthlyBill">Monthly Electricity Bill ($)</label>
+                            <input type="number" id="monthlyBill" step="0.01" placeholder="120.00" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kwhUsed">Total kWh Used</label>
+                            <input type="number" id="kwhUsed" step="0.1" placeholder="800" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="peakRate">Peak Hour Rate ($/kWh)</label>
+                            <input type="number" id="peakRate" step="0.001" placeholder="0.25" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="offPeakRate">Off-Peak Rate ($/kWh)</label>
+                            <input type="number" id="offPeakRate" step="0.001" placeholder="0.15" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="billLimit">Monthly Bill Limit ($)</label>
+                            <input type="number" id="billLimit" step="0.01" placeholder="200.00">
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save The  Bill Data
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Weather & Location -->
+                <div class="card">
+                    <h3><i class="fas fa-cloud-sun"></i> Weather & Location</h3>
+                    <form id="weatherForm">
+                        <div class="form-group">
+                            <label for="zipCode">ZIP Code</label>
+                            <input type="text" id="zipCode" placeholder="" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="homeSize">Home Size (sq ft)</label>
+                            <input type="number" id="homeSize" placeholder="2000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="heatingType">Heating Type</label>
+                            <select id="heatingType">
+                                <option value="electric">Electric</option>
+                                
+                                <option value="heat-pump">Heat Pump</option>
+                                <option value="solar">Solar</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="coolingType">Cooling Type</label>
+                            <select id="coolingType">
+                                <option value="central-ac">Central AC</option>
+                                <option value="window-units">Window Units</option>
+                                <option value="heat-pump">Heat Pump</option>
+                                <option value="none">None</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-map-marker-alt"></i> Update Location
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommendations Tab -->
+        <div id="recommendations" class="tab-content">
+            <div class="recommendations-container">
+                <div class="card">
+                    <h3><i class="fas fa-lightbulb"></i> AI Recommendations</h3>
+                    <div id="recommendationsList">
+                        <div class="recommendation-item">
+                            <div class="recommendation-icon">
+                                <i class="fas fa-washing-machine"></i>
+                            </div>
+                            <div class="recommendation-content">
+                                <h4>Washing Machine Optimization</h4>
+                                <p>Run your washing machine at 9 PM instead of 2 PM to save 15% on energy costs.</p>
+                                <div class="savings">
+                                    <span class="savings-amount">$8.50/month</span>
+                                    <span class="savings-percentage">15% savings</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-success">
+                                <i class="fas fa-check"></i> Apply
+                            </button>
+                        </div>
+
+                        <div class="recommendation-item">
+                            <div class="recommendation-icon">
+                                <i class="fas fa-thermometer-half"></i>
+                            </div>
+                            <div class="recommendation-content">
+                                <h4>Thermostat Adjustment</h4>
+                                <p>Set your thermostat to 78°F during peak hours (4-8 PM) to reduce AC load.</p>
+                                <div class="savings">
+                                    <span class="savings-amount">$12.30/month</span>
+                                    <span class="savings-percentage">8% savings</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-success">
+                                <i class="fas fa-check"></i> Apply
+                            </button>
+                        </div>
+
+                        <div class="recommendation-item">
+                            <div class="recommendation-icon">
+                                <i class="fas fa-sun"></i>
+                            </div>
+                            <div class="recommendation-content">
+                                <h4>Solar Panel Recommendation</h4>
+                                <p>Based on your location and usage, solar panels could save you $45/month.</p>
+                                <div class="savings">
+                                    <span class="savings-amount">$45.00/month</span>
+                                    <span class="savings-percentage">35% savings</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-info">
+                                <i class="fas fa-info-circle"></i> Learn More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schedule Optimizer -->
+                <div class="card">
+                    <h3><i class="fas fa-clock"></i> Optimal Schedule</h3>
+                    <div class="schedule-grid">
+                        <div class="time-slot off-peak">
+                            <h4>Off-Peak Hours</h4>
+                            <p>12 AM - 6 AM, 10 PM - 12 AM</p>
+                            <div class="rate">$0.15/kWh</div>
+                            <div class="appliances">
+                                <span class="appliance-tag"></span>
+                                <span class="appliance-tag">Dishwasher</span>
+                                <span class="appliance-tag">Water Heater</span>
+                            </div>
+                        </div>
+                        <div class="time-slot peak">
+                            <h4>Peak Hours</h4>
+                            <p>4 PM - 8 PM</p>
+                            <div class="rate">$0.25/kWh</div>
+                            <div class="appliances">
+                                <span class="appliance-tag avoid">Avoid Heavy Usage</span>
+                            </div>
+                        </div>
+                        <div class="time-slot mid-peak">
+                            <h4>Mid-Peak Hours</h4>
+                            <p>6 AM - 4 PM, 8 PM - 10 PM</p>
+                            <div class="rate">$0.20/kWh</div>
+                            <div class="appliances">
+                                <span class="appliance-tag">Moderate Usage OK</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

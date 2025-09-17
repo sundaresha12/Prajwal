@@ -1,0 +1,16 @@
+{
+  "name": "hackthon",
+  "version": "1.0.0",
+  "description": "A software-only AI energy optimization tool that helps users reduce electricity costs and carbon footprint without requiring IoT devices or smart meters.",
+  "main": "script.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "nodemon": "^3.1.10"
+  }
+}
